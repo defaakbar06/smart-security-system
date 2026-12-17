@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050505">
+
+    <title>Smart Security System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SMART<span>SECURITY</span></h2>
+                <p>SECURITY SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU UTAMA</div>
+
+        <nav>
+            <a href="#dashboard" class="nav-item active">
+                <span>◫</span> Dashboard
+            </a>
+            <a href="#monitoring" class="nav-item">
+                <span>⌁</span> Monitoring
+            </a>
+            <a href="#controls" class="nav-item">
+                <span>⚙</span> Sensor Control
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="connection-indicator">
+                <span class="dot" id="connectionDot"></span>
+                <div>
+                    <strong id="connectionText">DEMO MODE</strong>
+                    <small>Device connection</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">SMART SECURITY / OVERVIEW</p>
+                <h1>Security Dashboard</h1>
+                <p class="subtitle">Monitoring dan pengendalian keamanan secara terpusat.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-display" id="currentTime">--:--:--</div>
+                <div class="avatar">SS</div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div>
+                <div class="hero-label">
+                    <span class="live-dot"></span>
+                    SYSTEM OVERVIEW
+                </div>
+
+                <h2>Smart Security<br>Monitoring System</h2>
+
+                <p>
+                    Pantau kondisi lingkungan dan aktivitas sensor
+                    melalui satu dashboard.
+                </p>
+            </div>
+
+            <div class="hero-status">
+                <div class="shield">⌑</div>
+                <span>SECURITY STATUS</span>
+                <h2 id="securityStatus">SAFE</h2>
+                <small id="securityDescription">Tidak ada ancaman terdeteksi</small>
+            </div>
+        </section>
+
+        <section class="section" id="monitoring">
+            <div class="section-heading">
+                <div>
+                    <h2>Live Monitoring</h2>
+                    <p>Informasi sensor dan aktuator</p>
+                </div>
+                <span class="demo-badge">SIMULATION</span>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="card-top">
+                        <span>ULTRASONIC DISTANCE</span>
+                        <span class="card-icon blue">⌁</span>
+                    </div>
+                    <h3><span id="distanceValue">--</span> <small>cm</small></h3>
+                    <p id="distanceStatus">Menunggu data sensor</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="card-top">
+                        <span>PIR MOTION SENSOR</span>
+                        <span class="card-icon purple">◉</span>
+                    </div>
+                    <h3 id="pirValue">NO MOTION</h3>
+                    <p id="pirDescription">Tidak ada gerakan</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="card-top">
+                        <span>BUZZER</span>
+                        <span class="card-icon red">♫</span>
+                    </div>
+                    <h3 id="buzzerValue">OFF</h3>
+                    <p>Sistem peringatan suara</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="card-top">
+                        <span>DEVICE STATUS</span>
+                        <span class="card-icon green">⌁</span>
+                    </div>
+                    <h3 id="deviceStatus">DEMO</h3>
+                    <p id="deviceDescription">Mode simulasi aktif</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="section" id="controls">
+            <div class="section-heading">
+                <div>
+                    <h2>Sensor Control</h2>
+                    <p>Pengaturan aktivasi sensor</p>
+                </div>
+            </div>
+
+            <div class="controls-grid">
+
+                <article class="control-card">
+                    <div class="control-info">
+                        <div class="control-icon blue">⌁</div>
+                        <div>
+                            <h3>HC-SR04 Ultrasonic</h3>
+                            <p>Sensor pendeteksi jarak objek</p>
+                        </div>
+                    </div>
+
+                    <div class="control-actions">
+                        <span class="state-text" id="hcState">ON</span>
+                        <label class="switch">
+                            <input type="checkbox" id="hcToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </article>
+
+                <article class="control-card">
+                    <div class="control-info">
+                        <div class="control-icon purple">◉</div>
+                        <div>
+                            <h3>PIR Motion AM312</h3>
+                            <p>Sensor pendeteksi gerakan</p>
+                        </div>
+                    </div>
+
+                    <div class="control-actions">
+                        <span class="state-text" id="pirState">ON</span>
+                        <label class="switch">
+                            <input type="checkbox" id="pirToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <footer>
+            <span>SMART SECURITY SYSTEM</span>
+            <span>Web Dashboard • Development Preview</span>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>
